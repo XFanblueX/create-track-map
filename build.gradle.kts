@@ -18,6 +18,8 @@ val maven_group: String by project
 val archives_base_name: String by project
 val create_version_short: String by project
 
+val ponder_version: String by project
+
 version = mod_version
 group = maven_group
 
@@ -52,17 +54,19 @@ minecraft {
 }
 
 dependencies {
-  minecraft("net.neoforged:forge:${minecraft_version}-${forge_version}")
-  implementation("thedarkcolour:kotlinforforge:$forge_kotlin_version")
-  implementation(fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim"))
+    minecraft("net.neoforged:forge:${minecraft_version}-${forge_version}")
+    implementation("thedarkcolour:kotlinforforge:$forge_kotlin_version")
+    implementation(fg.deobf("com.simibubi.create:create-${minecraft_version}:${create_version}:slim"))
+    implementation(fg.deobf("net.createmod.ponder:Ponder-Forge-${minecraft_version}:${ponder_version}"))
 
-  shadowDep("io.ktor:ktor-server-core-jvm:$ktor_version")
-  shadowDep("io.ktor:ktor-server-cio-jvm:$ktor_version")
-  shadowDep("io.ktor:ktor-server-cors-jvm:$ktor_version")
-  shadowDep("org.jetbrains.kotlin-wrappers:kotlin-css-jvm:$kotlin_css_version")
+    shadowDep("io.ktor:ktor-server-core-jvm:$ktor_version")
+    shadowDep("io.ktor:ktor-server-cio-jvm:$ktor_version")
+    shadowDep("io.ktor:ktor-server-cors-jvm:$ktor_version")
+    shadowDep("org.jetbrains.kotlin-wrappers:kotlin-css-jvm:$kotlin_css_version")
 
-  // included in Kotlin for Forge
-  compileOnly("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlin_json_version")
+    // included in Kotlin for Forge
+    compileOnly("org.jetbrains.kotlinx:kotlinx-serialization-json:$kotlin_json_version")
+
 }
 
 val targetJavaVersion = 17
